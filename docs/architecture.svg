@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 740" width="1000" height="740" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect x="0" y="0" width="1000" height="740" rx="14" fill="#0f172a"/>
+
+  <!-- Header -->
+  <text x="500" y="38" text-anchor="middle" fill="#f8fafc" font-size="22" font-weight="bold">Micro-GPGPU SoC — Hardware Architecture</text>
+  <text x="500" y="58" text-anchor="middle" fill="#94a3b8" font-size="13">4-SM SIMD Accelerator in Verilog HDL | Target: Xilinx PYNQ-Z2 (Zynq-7020 FPGA)</text>
+
+  <!-- Section 1: Zynq Processing System (PS) & AXI Bridge -->
+  <rect x="30" y="76" width="940" height="80" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="48" y="95" fill="#38bdf8" font-size="11" font-weight="bold">ZYNQ-7020 PROCESSING SYSTEM (PS) &amp; AXI INTERCONNECT</text>
+
+  <!-- AXI GPIO -->
+  <rect x="50" y="105" width="240" height="40" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="1.2"/>
+  <text x="170" y="122" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="bold">AXI GPIO Controller</text>
+  <text x="170" y="138" text-anchor="middle" fill="#cbd5e1" font-size="10">Control Flags (start / done)</text>
+
+  <!-- ARM Cortex-A9 -->
+  <rect x="360" y="105" width="280" height="40" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="500" y="122" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="bold">ARM Cortex-A9 Host CPU</text>
+  <text x="500" y="138" text-anchor="middle" fill="#cbd5e1" font-size="10">PYNQ Python / Jupyter Notebook Driver</text>
+
+  <!-- AXI BRAM -->
+  <rect x="710" y="105" width="240" height="40" rx="6" fill="#0f172a" stroke="#a78bfa" stroke-width="1.2"/>
+  <text x="830" y="122" text-anchor="middle" fill="#a78bfa" font-size="12" font-weight="bold">AXI BRAM Controller</text>
+  <text x="830" y="138" text-anchor="middle" fill="#cbd5e1" font-size="10">Global Memory (Dual-Port BRAM)</text>
+
+  <!-- PS Horizontal AXI Arrows -->
+  <line x1="360" y1="125" x2="294" y2="125" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arrow-cyan)" marker-start="url(#arrow-cyan)"/>
+  <text x="325" y="119" text-anchor="middle" fill="#94a3b8" font-size="9">AXI4-Lite</text>
+  <line x1="640" y1="125" x2="706" y2="125" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arrow-cyan)" marker-start="url(#arrow-cyan)"/>
+  <text x="675" y="119" text-anchor="middle" fill="#94a3b8" font-size="9">AXI4</text>
+
+  <!-- Section 2: gpu_top.v (Programmable Logic - PL) -->
+  <rect x="30" y="182" width="940" height="480" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="48" y="201" fill="#22c55e" font-size="11" font-weight="bold">gpu_top.v — PROGRAMMABLE LOGIC (PL) | 100 MHz FABRIC CLOCK</text>
+
+  <!-- PS to PL Vertical Interface Arrows -->
+  <line x1="170" y1="145" x2="170" y2="208" stroke="#fbbf24" stroke-width="1.8" marker-end="url(#arrow-amber)" marker-start="url(#arrow-amber)"/>
+  <rect x="176" y="160" width="76" height="16" rx="3" fill="#0f172a"/>
+  <text x="214" y="172" text-anchor="middle" fill="#fbbf24" font-size="10">start / done</text>
+
+  <line x1="830" y1="145" x2="830" y2="208" stroke="#a78bfa" stroke-width="1.8" marker-end="url(#arrow-purple)" marker-start="url(#arrow-purple)"/>
+  <rect x="674" y="160" width="150" height="16" rx="3" fill="#0f172a"/>
+  <text x="749" y="172" text-anchor="middle" fill="#a78bfa" font-size="10">bram_addr / bram_din (32b)</text>
+
+  <!-- Warp Scheduler -->
+  <rect x="50" y="212" width="900" height="54" rx="8" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="500" y="232" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="bold">warp_scheduler.v — Control Unit &amp; Instruction Decoder</text>
+  <text x="500" y="252" text-anchor="middle" fill="#cbd5e1" font-size="11">4-State FSM: IDLE → FETCH → DECODE → EXECUTE  |  32-bit ISA: [31:28] Opcode | [27:24] Dest | [23:20] Src1 | [19:16] Src2</text>
+
+  <!-- SIMD Control Broadcast Bus -->
+  <line x1="500" y1="266" x2="500" y2="282" stroke="#fbbf24" stroke-width="1.6"/>
+  <line x1="320" y1="282" x2="897" y2="282" stroke="#fbbf24" stroke-width="1.6"/>
+  <rect x="372" y="272" width="256" height="16" rx="3" fill="#1e293b"/>
+  <text x="500" y="284" text-anchor="middle" fill="#fbbf24" font-size="9.5">Broadcast: decoded_opcode [3:0], reg_we, reg_addrs</text>
+  <line x1="320" y1="282" x2="320" y2="294" stroke="#fbbf24" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+  <line x1="659" y1="282" x2="659" y2="294" stroke="#fbbf24" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+  <line x1="778" y1="282" x2="778" y2="294" stroke="#fbbf24" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+  <line x1="897" y1="282" x2="897" y2="294" stroke="#fbbf24" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+
+  <!-- SM 0 (Expanded View) -->
+  <rect x="50" y="298" width="540" height="346" rx="8" fill="#0f172a" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="66" y="317" fill="#60a5fa" font-size="12" font-weight="bold">SM 0 — streaming_multiprocessor.v (Expanded View)</text>
+
+  <!-- Shared Memory inside SM 0 -->
+  <rect x="66" y="328" width="250" height="44" rx="6" fill="#1e293b" stroke="#a78bfa" stroke-width="1.2"/>
+  <text x="191" y="346" text-anchor="middle" fill="#c4b5fd" font-size="11.5" font-weight="bold">shared_memory.v (L1 Cache)</text>
+  <text x="191" y="362" text-anchor="middle" fill="#cbd5e1" font-size="10">256 × 256-bit Inferred Block RAM</text>
+
+  <!-- RT Core inside SM 0 -->
+  <rect x="330" y="328" width="244" height="44" rx="6" fill="#1e293b" stroke="#f43f5e" stroke-width="1.2"/>
+  <text x="452" y="346" text-anchor="middle" fill="#fda4af" font-size="11.5" font-weight="bold">rt_core.v (1 × RT Core)</text>
+  <text x="452" y="362" text-anchor="middle" fill="#cbd5e1" font-size="10">3D Dot Product (ray · normal) | 3 DSPs</text>
+
+  <!-- Warp 0 (Expanded) inside SM 0 -->
+  <rect x="66" y="384" width="326" height="246" rx="6" fill="#172554" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="229" y="403" text-anchor="middle" fill="#38bdf8" font-size="11.5" font-weight="bold">Warp 0 — warp_unit.v (64-bit SIMD)</text>
+
+  <!-- Vector Register File inside Warp 0 -->
+  <rect x="80" y="414" width="298" height="42" rx="5" fill="#0f172a" stroke="#a78bfa" stroke-width="1.1"/>
+  <text x="229" y="432" text-anchor="middle" fill="#c4b5fd" font-size="11" font-weight="bold">vector_register_file.v</text>
+  <text x="229" y="447" text-anchor="middle" fill="#cbd5e1" font-size="9.5">16 × 64-bit Vector Registers (4 × 16-bit Lanes)</text>
+
+  <!-- 4 CUDA Cores inside Warp 0 -->
+  <rect x="80" y="470" width="67" height="72" rx="5" fill="#0f172a" stroke="#22c55e" stroke-width="1.1"/>
+  <text x="113.5" y="492" text-anchor="middle" fill="#4ade80" font-size="10.5" font-weight="bold">CUDA 0</text>
+  <text x="113.5" y="510" text-anchor="middle" fill="#e2e8f0" font-size="9.5">16-bit ALU</text>
+  <text x="113.5" y="528" text-anchor="middle" fill="#94a3b8" font-size="9">1 DSP</text>
+
+  <rect x="157" y="470" width="67" height="72" rx="5" fill="#0f172a" stroke="#22c55e" stroke-width="1.1"/>
+  <text x="190.5" y="492" text-anchor="middle" fill="#4ade80" font-size="10.5" font-weight="bold">CUDA 1</text>
+  <text x="190.5" y="510" text-anchor="middle" fill="#e2e8f0" font-size="9.5">16-bit ALU</text>
+  <text x="190.5" y="528" text-anchor="middle" fill="#94a3b8" font-size="9">1 DSP</text>
+
+  <rect x="234" y="470" width="67" height="72" rx="5" fill="#0f172a" stroke="#22c55e" stroke-width="1.1"/>
+  <text x="267.5" y="492" text-anchor="middle" fill="#4ade80" font-size="10.5" font-weight="bold">CUDA 2</text>
+  <text x="267.5" y="510" text-anchor="middle" fill="#e2e8f0" font-size="9.5">16-bit ALU</text>
+  <text x="267.5" y="528" text-anchor="middle" fill="#94a3b8" font-size="9">1 DSP</text>
+
+  <rect x="311" y="470" width="67" height="72" rx="5" fill="#0f172a" stroke="#22c55e" stroke-width="1.1"/>
+  <text x="344.5" y="492" text-anchor="middle" fill="#4ade80" font-size="10.5" font-weight="bold">CUDA 3</text>
+  <text x="344.5" y="510" text-anchor="middle" fill="#e2e8f0" font-size="9.5">16-bit ALU</text>
+  <text x="344.5" y="528" text-anchor="middle" fill="#94a3b8" font-size="9">1 DSP</text>
+
+  <!-- Tensor Core inside Warp 0 -->
+  <rect x="80" y="556" width="298" height="60" rx="5" fill="#0f172a" stroke="#ec4899" stroke-width="1.1"/>
+  <text x="229" y="576" text-anchor="middle" fill="#f472b6" font-size="11" font-weight="bold">tensor_core.v (1 × Tensor Core)</text>
+  <text x="229" y="593" text-anchor="middle" fill="#cbd5e1" font-size="9.5">2×2 Systolic Array MAC (8-bit W, A → 16-bit Out)</text>
+  <text x="229" y="608" text-anchor="middle" fill="#94a3b8" font-size="9">Single-Cycle Matrix-Vector Multiply | 4 DSPs</text>
+
+  <!-- Warps 1, 2, 3 Compact inside SM 0 -->
+  <rect x="404" y="384" width="170" height="75" rx="6" fill="#172554" stroke="#38bdf8" stroke-width="1.1"/>
+  <text x="489" y="403" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="bold">Warp 1 — warp_unit.v</text>
+  <text x="489" y="420" text-anchor="middle" fill="#cbd5e1" font-size="9.5">4 × cuda_core (16-bit)</text>
+  <text x="489" y="435" text-anchor="middle" fill="#cbd5e1" font-size="9.5">1 × tensor_core (2×2 MAC)</text>
+  <text x="489" y="450" text-anchor="middle" fill="#94a3b8" font-size="9">1 × vector_register_file</text>
+
+  <rect x="404" y="469" width="170" height="75" rx="6" fill="#172554" stroke="#38bdf8" stroke-width="1.1"/>
+  <text x="489" y="488" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="bold">Warp 2 — warp_unit.v</text>
+  <text x="489" y="505" text-anchor="middle" fill="#cbd5e1" font-size="9.5">4 × cuda_core (16-bit)</text>
+  <text x="489" y="520" text-anchor="middle" fill="#cbd5e1" font-size="9.5">1 × tensor_core (2×2 MAC)</text>
+  <text x="489" y="535" text-anchor="middle" fill="#94a3b8" font-size="9">1 × vector_register_file</text>
+
+  <rect x="404" y="555" width="170" height="75" rx="6" fill="#172554" stroke="#38bdf8" stroke-width="1.1"/>
+  <text x="489" y="574" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="bold">Warp 3 — warp_unit.v</text>
+  <text x="489" y="591" text-anchor="middle" fill="#cbd5e1" font-size="9.5">4 × cuda_core (16-bit)</text>
+  <text x="489" y="606" text-anchor="middle" fill="#cbd5e1" font-size="9.5">1 × tensor_core (2×2 MAC)</text>
+  <text x="489" y="621" text-anchor="middle" fill="#94a3b8" font-size="9">1 × vector_register_file</text>
+
+  <!-- SM 1 Compact -->
+  <rect x="606" y="298" width="106" height="346" rx="8" fill="#0f172a" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="659" y="322" text-anchor="middle" fill="#60a5fa" font-size="13" font-weight="bold">SM 1</text>
+  <text x="659" y="338" text-anchor="middle" fill="#94a3b8" font-size="9.5">Identical SM</text>
+  <rect x="616" y="352" width="86" height="44" rx="5" fill="#1e293b" stroke="#a78bfa"/>
+  <text x="659" y="371" text-anchor="middle" fill="#c4b5fd" font-size="10" font-weight="bold">Shared Mem</text>
+  <text x="659" y="386" text-anchor="middle" fill="#cbd5e1" font-size="9">256 × 256-bit</text>
+  <rect x="616" y="406" width="86" height="44" rx="5" fill="#1e293b" stroke="#f43f5e"/>
+  <text x="659" y="425" text-anchor="middle" fill="#fda4af" font-size="10" font-weight="bold">1 × RT Core</text>
+  <text x="659" y="440" text-anchor="middle" fill="#cbd5e1" font-size="9">3 DSPs</text>
+  <rect x="616" y="460" width="86" height="44" rx="5" fill="#172554" stroke="#38bdf8"/>
+  <text x="659" y="479" text-anchor="middle" fill="#38bdf8" font-size="10" font-weight="bold">4 × Warps</text>
+  <text x="659" y="494" text-anchor="middle" fill="#cbd5e1" font-size="9">4 × VRF (64b)</text>
+  <rect x="616" y="514" width="86" height="44" rx="5" fill="#1e293b" stroke="#22c55e"/>
+  <text x="659" y="533" text-anchor="middle" fill="#4ade80" font-size="10" font-weight="bold">16 × CUDA</text>
+  <text x="659" y="548" text-anchor="middle" fill="#cbd5e1" font-size="9">16 DSPs</text>
+  <rect x="616" y="568" width="86" height="44" rx="5" fill="#1e293b" stroke="#ec4899"/>
+  <text x="659" y="587" text-anchor="middle" fill="#f472b6" font-size="10" font-weight="bold">4 × Tensor</text>
+  <text x="659" y="602" text-anchor="middle" fill="#cbd5e1" font-size="9">16 DSPs</text>
+  <text x="659" y="632" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="bold">35 DSPs</text>
+
+  <!-- SM 2 Compact -->
+  <rect x="725" y="298" width="106" height="346" rx="8" fill="#0f172a" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="778" y="322" text-anchor="middle" fill="#60a5fa" font-size="13" font-weight="bold">SM 2</text>
+  <text x="778" y="338" text-anchor="middle" fill="#94a3b8" font-size="9.5">Identical SM</text>
+  <rect x="735" y="352" width="86" height="44" rx="5" fill="#1e293b" stroke="#a78bfa"/>
+  <text x="778" y="371" text-anchor="middle" fill="#c4b5fd" font-size="10" font-weight="bold">Shared Mem</text>
+  <text x="778" y="386" text-anchor="middle" fill="#cbd5e1" font-size="9">256 × 256-bit</text>
+  <rect x="735" y="406" width="86" height="44" rx="5" fill="#1e293b" stroke="#f43f5e"/>
+  <text x="778" y="425" text-anchor="middle" fill="#fda4af" font-size="10" font-weight="bold">1 × RT Core</text>
+  <text x="778" y="440" text-anchor="middle" fill="#cbd5e1" font-size="9">3 DSPs</text>
+  <rect x="735" y="460" width="86" height="44" rx="5" fill="#172554" stroke="#38bdf8"/>
+  <text x="778" y="479" text-anchor="middle" fill="#38bdf8" font-size="10" font-weight="bold">4 × Warps</text>
+  <text x="778" y="494" text-anchor="middle" fill="#cbd5e1" font-size="9">4 × VRF (64b)</text>
+  <rect x="735" y="514" width="86" height="44" rx="5" fill="#1e293b" stroke="#22c55e"/>
+  <text x="778" y="533" text-anchor="middle" fill="#4ade80" font-size="10" font-weight="bold">16 × CUDA</text>
+  <text x="778" y="548" text-anchor="middle" fill="#cbd5e1" font-size="9">16 DSPs</text>
+  <rect x="735" y="568" width="86" height="44" rx="5" fill="#1e293b" stroke="#ec4899"/>
+  <text x="778" y="587" text-anchor="middle" fill="#f472b6" font-size="10" font-weight="bold">4 × Tensor</text>
+  <text x="778" y="602" text-anchor="middle" fill="#cbd5e1" font-size="9">16 DSPs</text>
+  <text x="778" y="632" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="bold">35 DSPs</text>
+
+  <!-- SM 3 Compact -->
+  <rect x="844" y="298" width="106" height="346" rx="8" fill="#0f172a" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="897" y="322" text-anchor="middle" fill="#60a5fa" font-size="13" font-weight="bold">SM 3</text>
+  <text x="897" y="338" text-anchor="middle" fill="#94a3b8" font-size="9.5">Identical SM</text>
+  <rect x="854" y="352" width="86" height="44" rx="5" fill="#1e293b" stroke="#a78bfa"/>
+  <text x="897" y="371" text-anchor="middle" fill="#c4b5fd" font-size="10" font-weight="bold">Shared Mem</text>
+  <text x="897" y="386" text-anchor="middle" fill="#cbd5e1" font-size="9">256 × 256-bit</text>
+  <rect x="854" y="406" width="86" height="44" rx="5" fill="#1e293b" stroke="#f43f5e"/>
+  <text x="897" y="425" text-anchor="middle" fill="#fda4af" font-size="10" font-weight="bold">1 × RT Core</text>
+  <text x="897" y="440" text-anchor="middle" fill="#cbd5e1" font-size="9">3 DSPs</text>
+  <rect x="854" y="460" width="86" height="44" rx="5" fill="#172554" stroke="#38bdf8"/>
+  <text x="897" y="479" text-anchor="middle" fill="#38bdf8" font-size="10" font-weight="bold">4 × Warps</text>
+  <text x="897" y="494" text-anchor="middle" fill="#cbd5e1" font-size="9">4 × VRF (64b)</text>
+  <rect x="854" y="514" width="86" height="44" rx="5" fill="#1e293b" stroke="#22c55e"/>
+  <text x="897" y="533" text-anchor="middle" fill="#4ade80" font-size="10" font-weight="bold">16 × CUDA</text>
+  <text x="897" y="548" text-anchor="middle" fill="#cbd5e1" font-size="9">16 DSPs</text>
+  <rect x="854" y="568" width="86" height="44" rx="5" fill="#1e293b" stroke="#ec4899"/>
+  <text x="897" y="587" text-anchor="middle" fill="#f472b6" font-size="10" font-weight="bold">4 × Tensor</text>
+  <text x="897" y="602" text-anchor="middle" fill="#cbd5e1" font-size="9">16 DSPs</text>
+  <text x="897" y="632" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="bold">35 DSPs</text>
+
+  <!-- Section 3: Footer Resource Summary -->
+  <rect x="30" y="676" width="940" height="48" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="500" y="696" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="bold">Total Compute: 4 SMs  •  16 Warps  •  64 CUDA Cores (64 DSPs)  •  16 Tensor Cores (64 DSPs)  •  4 RT Cores (12 DSPs)</text>
+  <text x="500" y="714" text-anchor="middle" fill="#94a3b8" font-size="11">Estimated Zynq-7020 FPGA DSP Utilization: 140 / 220 DSP48E1 Slices (~63.6%)  |  SM Shared Bus: 256-bit</text>
+</svg>
