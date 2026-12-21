@@ -4,6 +4,8 @@ A custom 4-SM SIMD General-Purpose GPU (GPGPU) System-on-Chip written in Verilog
 
 ## Architecture Overview
 
+![Micro-GPGPU SoC Architecture](docs/architecture.svg)
+
 | Component | Quantity | Hardware Role |
 | :--- | :---: | :--- |
 | **GPC / Top Level** | 1 | Top-level wrapper with AXI BRAM interface and Warp Scheduler |
@@ -20,6 +22,7 @@ A custom 4-SM SIMD General-Purpose GPU (GPGPU) System-on-Chip written in Verilog
 - **Total:** 140 / 220 DSP slices (~63.6%)
 
 ## Directory Structure
+- `docs/` - Architecture diagram (`architecture.svg`)
 - `rtl/` - Synthesizable Verilog RTL modules
 - `tb/` - ModelSim testbench (`tb_gpu.v`)
 
